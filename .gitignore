@@ -219,5 +219,23 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
+# Python 가상환경 및 캐시
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE / OS 불필요 파일
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 대용량 테스트 영상 및 모델 파일
+*.mp4
+*.avi
+*.onnx
+*.tflite
+
 # Streamlit
 .streamlit/secrets.toml
