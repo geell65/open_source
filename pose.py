@@ -23,15 +23,19 @@ def get_body_points(frame):
     반환값: {'l_shoulder': (x, y), 'r_shoulder': (x, y), 'l_hip': (x, y), 'r_hip': (x, y)}
     인식 실패 시 None 반환
     """
-    h, w, _ = frame.shape
-
     # TODO 3: BGR -> RGB 변환 후 pose.process() 실행
+    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    results = pose.process(rgb)
+
     # TODO 4: results.pose_landmarks가 없으면 None 반환
+    if not results.pose_landmarks:
+        return None
+
     # TODO 5: 랜드마크 11, 12, 23, 24 추출 후 (int(x * w), int(y * h)) 로 변환
     # TODO 6: 최근 5프레임 이동평균 스무딩 적용
     # TODO 7: 가시성(visibility)이 낮을 때 튀는 좌표 보정
 
-    return None
+    return None  
 
 
 if __name__ == "__main__":
