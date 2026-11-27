@@ -8,30 +8,84 @@ def overlay_clothes(frame, clothes_png, anchors, body_points):
     투시 변환(Perspective Transform)한 뒤 알파 블렌딩으로 합성합니다.
     반환값: 옷이 합성된 frame
     """
-    if body_points is None or clothes_png is None:
+    if frame is None or clothes_png is None or body_points is None:
         return frame
 
-    h, w, _ = frame.shape
+    if clothes_png.ndim != 3 or clothes_png.shape[2] != 4:
+        raise ValueError("옷 이미지는 투명 배경 PNG여야 합니다.")
 
-    # TODO1: src_pts, dst_pts를 np.float32로 구성 ([l_shoulder, r_shoulder, l_hip, r_hip])
-    # TODO2: cv2.getPerspectiveTransform, cv2.warpPerspective로 옷 변형
-    # TODO3: 알파 채널(0~255 -> 0.0~1.0)을 이용한 알파 블렌딩
-    # TODO4: 신체 비율에 맞게 어깨 너비/기장 오프셋 조정
-    # TODO5 (선택): 팔 가림 완화를 위한 세그멘테이션 마스크 적용
+    h, w = frame.shape[:2]
+    ch, cw = clothes_png.shape[:2]
 
-    return frame
+    # 옷 이미지의 기준 좌표
+    if anchors is None:
+        src_pts = np.float32([
+            [0, 0],
+            [cw - 1, 0],
+            [cw - 1, ch - 1],
+            [0, ch - 1]
+        ])
+    else:
+        src_pts = np.float32([
+            anchors["l_shoulder"],
+            anchors["r_shoulder"],
+            anchors["r_hip"],
+            anchors["l_hip"]
+        ])
+
+    # 사람의 어깨와 골반 좌표
+    dst_pts = np.float32([
+        body_points["l_shoulder"],
+        body_points["r_shoulder"],
+        body_points["r_hip"],
+        body_points["l_hip"]
+    ])
+
+    # 원근 변환 행렬 계산
+    matrix = cv2.getPerspectiveTransform(src_pts, dst_pts)
+
+    # 옷 이미지 색상 채널 변형
+    warped_color = cv2.warpPerspective(
+        clothes_png[:, :, :3],
+        matrix,
+        (w, h)
+    )
+
+    # 옷 이미지 투명도 채널 변형
+    warped_alpha = cv2.warpPerspective(
+        clothes_png[:, :, 3],
+        matrix,
+        (w, h)
+    )
+
+    # 알파 블렌딩
+    alpha = warped_alpha.astype(np.float32) / 255.0
+    alpha = np.expand_dims(alpha, axis=2)
+
+    background = frame.astype(np.float32)
+    foreground = warped_color.astype(np.float32)
+
+    result = foreground * alpha + background * (1 - alpha)
+
+    return np.clip(result, 0, 255).astype(np.uint8)
 
 
 if __name__ == "__main__":
+
     bg_frame = np.full((600, 800, 3), 220, dtype=np.uint8)
-    clothes = cv2.imread("assets/clothes/shirt1.png", cv2.IMREAD_UNCHANGED)
+
+    clothes = cv2.imread(
+        "assets/clothes/shirt1.png",
+        cv2.IMREAD_UNCHANGED
+    )
 
     sample_anchors = {
-        "l_shoulder": [100, 80],
-        "r_shoulder": [400, 80],
-        "l_hip": [120, 450],
-        "r_hip": [380, 450],
+        "l_shoulder": [57, 9],
+        "r_shoulder": [1440, 9],
+        "l_hip": [57, 1063],
+        "r_hip": [1440, 1063],
     }
+
     fixed_body_points = {
         "l_shoulder": (280, 150),
         "r_shoulder": (520, 160),
@@ -39,7 +93,13 @@ if __name__ == "__main__":
         "r_hip": (500, 450),
     }
 
-    result = overlay_clothes(bg_frame, clothes, sample_anchors, fixed_body_points)
+    result = overlay_clothes(
+        bg_frame,
+        clothes,
+        sample_anchors,
+        fixed_body_points
+    )
+
     cv2.imshow("Warping Test", result)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
