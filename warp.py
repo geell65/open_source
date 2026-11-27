@@ -1,10 +1,13 @@
-
 import cv2
 import numpy as np
 
 
 def overlay_clothes(frame, clothes_png, anchors, body_points):
-
+    """
+    신체 좌표(body_points)에 맞춰 투명 배경 의류 이미지(clothes_png)를
+    투시 변환(Perspective Transform)한 뒤 알파 블렌딩으로 합성합니다.
+    반환값: 옷이 합성된 frame
+    """
     if frame is None or clothes_png is None or body_points is None:
         return frame
 
@@ -24,11 +27,10 @@ def overlay_clothes(frame, clothes_png, anchors, body_points):
         ])
     else:
         src_pts = np.float32([
-    anchors["l_shoulder"],
-    anchors["r_shoulder"],
-    anchors["r_hip"],
-    anchors["l_hip"]
-
+            anchors["l_shoulder"],
+            anchors["r_shoulder"],
+            anchors["r_hip"],
+            anchors["l_hip"]
         ])
 
     # 사람의 어깨와 골반 좌표
@@ -78,11 +80,10 @@ if __name__ == "__main__":
     )
 
     sample_anchors = {
-    "l_shoulder": [57, 9],
-    "r_shoulder": [1440, 9],
-    "l_hip": [57, 1063],
-    "r_hip": [1440, 1063],
-
+        "l_shoulder": [57, 9],
+        "r_shoulder": [1440, 9],
+        "l_hip": [57, 1063],
+        "r_hip": [1440, 1063],
     }
 
     fixed_body_points = {
