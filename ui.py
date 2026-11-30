@@ -17,6 +17,28 @@ def mouse_callback(event, x, y, flags, param):
                 break
 
 
+def _overlay_rgba(bg, fg, x, y):
+    """bg(BGR)의 (x, y) 위치에 fg(BGRA 또는 BGR) 이미지를 합성합니다."""
+    fh, fw = fg.shape[:2]
+    bh, bw = bg.shape[:2]
+
+    if x >= bw or y >= bh or x + fw <= 0 or y + fh <= 0:
+        return
+
+    x1, y1 = max(x, 0), max(y, 0)
+    x2, y2 = min(x + fw, bw), min(y + fh, bh)
+    fg_crop = fg[y1 - y : y2 - y, x1 - x : x2 - x]
+    roi = bg[y1:y2, x1:x2]
+
+    if fg_crop.shape[2] == 4:
+        alpha = fg_crop[:, :, 3:4].astype(np.float32) / 255.0
+        fg_bgr = fg_crop[:, :, :3].astype(np.float32)
+        blended = alpha * fg_bgr + (1.0 - alpha) * roi.astype(np.float32)
+        bg[y1:y2, x1:x2] = blended.astype(np.uint8)
+    else:
+        bg[y1:y2, x1:x2] = fg_crop[:, :, :3]
+
+
 def draw_panel(frame, clothes_list):
     """
     화면 오른쪽에 옷 썸네일 목록을 그리고, 현재 선택된 옷의 인덱스 번호를 반환합니다.
@@ -30,8 +52,40 @@ def draw_panel(frame, clothes_list):
     h, w, _ = frame.shape
 
     # TODO1: 화면 우측에 반투명 배경 패널 그리기
+    panel_w = 130
+    panel_x1 = max(0, w - panel_w)
+    overlay = frame.copy()
+    cv2.rectangle(overlay, (panel_x1, 0), (w, h), (30, 30, 30), -1)
+    cv2.addWeighted(overlay, 0.55, frame, 0.45, 0, frame)
+
     # TODO2: 썸네일 리사이즈 및 세로 배치, _thumbnail_boxes 기록, 선택 항목 강조
-    # TODO3 (선택): '내 옷 추가' 버튼 및 rembg 연동
+    thumb_size = 80
+    margin = 16
+    start_y = 20
+
+    for idx, cloth in enumerate(clothes_list):
+        if cloth is None:
+            continue
+
+        x1 = panel_x1 + (panel_w - thumb_size) // 2
+        y1 = start_y + idx * (thumb_size + margin)
+        x2 = x1 + thumb_size
+        y2 = y1 + thumb_size
+
+        if y2 > h - 10:
+            break
+
+        thumb = cv2.resize(cloth, (thumb_size, thumb_size), interpolation=cv2.INTER_AREA)
+        _overlay_rgba(frame, thumb, x1, y1)
+        _thumbnail_boxes.append((x1, y1, x2, y2, idx))
+
+        if idx == _selected_idx:
+            cv2.rectangle(frame, (x1 - 3, y1 - 3), (x2 + 3, y2 + 3), (0, 255, 0), 3)
+        else:
+            cv2.rectangle(frame, (x1, y1), (x2, y2), (180, 180, 180), 1)
+
+    # TODO3 (선택): '내 옷 추가' 버튼 및 rembg 연동 시
+    # clothes_list에 이미지를 추가할 때 main.py의 anchors_list에도 기본 앵커 좌표를 함께 추가해야 IndexError가 발생하지 않습니다.
 
     return _selected_idx
 
