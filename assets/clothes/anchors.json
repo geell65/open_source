@@ -1,0 +1,38 @@
+[
+  {
+    "file": "shirt1.png",
+    "anchors": {
+      "l_shoulder": [57, 9],
+      "r_shoulder": [1440, 9],
+      "r_hip": [1440, 1055],
+      "l_hip": [57, 1055]
+    }
+  },
+  {
+    "file": "shirt2.png",
+    "anchors": {
+      "l_shoulder": [60, 10],
+      "r_shoulder": [1470, 10],
+      "r_hip": [1470, 1010],
+      "l_hip": [60, 1010]
+    }
+  },
+  {
+    "file": "shirt4.png",
+    "anchors": {
+      "l_shoulder": [60, 10],
+      "r_shoulder": [1470, 10],
+      "r_hip": [1470, 1010],
+      "l_hip": [60, 1010]
+    }
+  },
+  {
+    "file": "shirt6.png",
+    "anchors": {
+      "l_shoulder": [60, 10],
+      "r_shoulder": [1470, 10],
+      "r_hip": [1470, 1010],
+      "l_hip": [60, 1010]
+    }
+  }
+]
