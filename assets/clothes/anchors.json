@@ -9,30 +9,39 @@
     }
   },
   {
-    "file": "shirt2.png",
-    "anchors": {
-      "l_shoulder": [60, 10],
-      "r_shoulder": [1470, 10],
-      "r_hip": [1470, 1010],
-      "l_hip": [60, 1010]
-    }
-  },
-  {
-    "file": "shirt4.png",
-    "anchors": {
-      "l_shoulder": [60, 10],
-      "r_shoulder": [1470, 10],
-      "r_hip": [1470, 1010],
-      "l_hip": [60, 1010]
-    }
-  },
-  {
     "file": "shirt6.png",
     "anchors": {
       "l_shoulder": [60, 10],
       "r_shoulder": [1470, 10],
       "r_hip": [1470, 1010],
       "l_hip": [60, 1010]
+    }
+  },
+  {
+    "file": "gray_knit.png",
+    "anchors": {
+      "l_shoulder": [0, 0],
+      "r_shoulder": [899, 0],
+      "r_hip": [899, 1080],
+      "l_hip": [0, 1080]
+    }
+  },
+  {
+    "file": "navy_knit.png",
+    "anchors": {
+      "l_shoulder": [0, 0],
+      "r_shoulder": [1200, 0],
+      "r_hip": [1200, 1440],
+      "l_hip": [0, 1440]
+    }
+  },
+  {
+    "file": "zipup_knit.png",
+    "anchors": {
+      "l_shoulder": [0, 0],
+      "r_shoulder": [899, 0],
+      "r_hip": [899, 1080],
+      "l_hip": [0, 1080]
     }
   }
 ]
