@@ -61,10 +61,10 @@ def overlay_clothes(frame, clothes_png, anchors, body_points):
     torso_h = max(torso_h, shoulder_w * 0.8)
 
     # 어깨 바깥/소매 쪽은 넓히고, 위·아래 비율은 티셔츠와 후드티 균형에 맞게 설정
-    side_expand = shoulder_w * 0.42
-    up_lift = torso_h * 0.10
-    bottom_drop = torso_h * 0.12
-    hem_side_expand = shoulder_w * 0.30
+    side_expand = shoulder_w * 0.10
+    up_lift = torso_h * 0.0
+    bottom_drop = torso_h * 0.05
+    hem_side_expand = shoulder_w * 0.08
 
     dst_left_s = left_s - shoulder_unit * side_expand + up_unit * up_lift
     dst_right_s = right_s + shoulder_unit * side_expand + up_unit * up_lift
