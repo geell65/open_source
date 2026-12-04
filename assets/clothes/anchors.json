@@ -20,28 +20,28 @@
   {
     "file": "gray_knit.png",
     "anchors": {
-      "l_shoulder": [0, 0],
-      "r_shoulder": [899, 0],
-      "r_hip": [899, 1080],
-      "l_hip": [0, 1080]
+      "l_shoulder": [237, 279],
+      "r_shoulder": [665, 279],
+      "r_hip": [651, 876],
+      "l_hip": [257, 876]
     }
   },
   {
     "file": "navy_knit.png",
     "anchors": {
-      "l_shoulder": [0, 0],
-      "r_shoulder": [1200, 0],
-      "r_hip": [1200, 1440],
-      "l_hip": [0, 1440]
+      "l_shoulder": [292, 281],
+      "r_shoulder": [911, 281],
+      "r_hip": [910, 1173],
+      "l_hip": [292, 1173]
     }
   },
-  {
+    {
     "file": "zipup_knit.png",
     "anchors": {
-      "l_shoulder": [0, 0],
-      "r_shoulder": [899, 0],
-      "r_hip": [899, 1080],
-      "l_hip": [0, 1080]
+      "l_shoulder": [283, 283],
+      "r_shoulder": [613, 283],
+      "r_hip": [635, 837],
+      "l_hip": [262, 837]
     }
   }
 ]
