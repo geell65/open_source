@@ -60,7 +60,7 @@ def draw_panel(frame, clothes_list):
 
     # TODO2: 썸네일 리사이즈 및 세로 배치, _thumbnail_boxes 기록, 선택 항목 강조
     thumb_size = 80
-    margin = 16
+    margin = 8
     start_y = 20
 
     for idx, cloth in enumerate(clothes_list):
